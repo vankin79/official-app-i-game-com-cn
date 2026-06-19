@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>了解爱游戏 · 轻量导航介绍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(145deg, #fbe9e7 0%, #ffdcd5 40%, #ffc8b6 100%);
+            min-height: 100vh;
+            padding: 2rem 1.2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #3e2c25;
+        }
+
+        .page-wrap {
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        /* 顶部导航 */
+        .top-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 245, 240, 0.7);
+            backdrop-filter: blur(4px);
+            padding: 1rem 1.8rem;
+            border-radius: 48px;
+            margin-bottom: 3rem;
+            box-shadow: 0 6px 18px rgba(180, 100, 70, 0.10);
+        }
+
+        .nav-logo {
+            font-weight: 600;
+            font-size: 1.3rem;
+            letter-spacing: 0.5px;
+            color: #7a4a3a;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #5a3b30;
+            font-weight: 450;
+            font-size: 0.95rem;
+            padding: 0.3rem 0.1rem;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .nav-links a:hover {
+            border-bottom-color: #b47a64;
+            color: #4d3228;
+        }
+
+        /* 主卡片容器 */
+        .card {
+            background: #fffffffa;
+            backdrop-filter: blur(2px);
+            border-radius: 40px;
+            padding: 2.8rem 2.5rem;
+            box-shadow: 0 20px 40px -12px rgba(130, 70, 50, 0.18);
+            margin-bottom: 2.8rem;
+            transition: box-shadow 0.2s;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 2rem 0.5rem 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 600;
+            color: #5d382b;
+            letter-spacing: 1px;
+            margin-bottom: 0.9rem;
+        }
+
+        .hero .sub {
+            font-size: 1.1rem;
+            color: #6f4f40;
+            max-width: 700px;
+            margin: 0 auto 1.8rem;
+            line-height: 1.6;
+        }
+
+        .intro-text {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #3f2d25;
+            margin: 1.5rem 0 0.8rem;
+        }
+
+        .intro-text a {
+            color: #9a5f48;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dashed #c99a86;
+            transition: border 0.2s, color 0.2s;
+        }
+
+        .intro-text a:hover {
+            border-bottom: 1px solid #7f4b38;
+            color: #6e3f2e;
+        }
+
+        /* 三场景模块 */
+        .scenes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.8rem;
+            margin: 2.5rem 0 1rem;
+        }
+
+        .scene-item {
+            background: #fcf4f0;
+            border-radius: 28px;
+            padding: 1.8rem 1.2rem 1.5rem;
+            transition: background 0.2s, transform 0.15s;
+            box-shadow: 0 4px 12px rgba(150, 80, 55, 0.06);
+        }
+
+        .scene-item:hover {
+            background: #fff6f0;
+            transform: translateY(-3px);
+        }
+
+        .scene-item h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #623f31;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .scene-item p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #4f382d;
+        }
+
+        .scene-item .scene-tag {
+            display: inline-block;
+            background: #e7d3c9;
+            padding: 0.2rem 1rem;
+            font-size: 0.75rem;
+            border-radius: 40px;
+            color: #4f3225;
+            margin-top: 0.8rem;
+            font-weight: 450;
+        }
+
+        /* 常见说明 (accordion 摘要风格) */
+        .faq-section {
+            margin: 2.2rem 0 0.5rem;
+        }
+
+        .faq-section h2 {
+            font-size: 1.5rem;
+            font-weight: 550;
+            color: #5a382b;
+            margin-bottom: 1.2rem;
+            border-left: 5px solid #c28f7a;
+            padding-left: 1rem;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #eeded6;
+            padding: 1rem 0.2rem;
+        }
+
+        .faq-item summary {
+            font-weight: 500;
+            color: #533b30;
+            cursor: pointer;
+            padding: 0.2rem 0;
+            font-size: 1rem;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-item summary::before {
+            content: "▸";
+            font-size: 1.2rem;
+            color: #b4836e;
+            transition: transform 0.2s;
+        }
+
+        .faq-item[open] summary::before {
+            transform: rotate(90deg);
+        }
+
+        .faq-item .answer {
+            margin: 0.7rem 0 0.2rem 1.6rem;
+            color: #4b342a;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .faq-item .answer a {
+            color: #8a5a45;
+            text-decoration: underline dotted 1px;
+            font-weight: 450;
+        }
+
+        .faq-item .answer a:hover {
+            color: #5f3829;
+        }
+
+        /* 底部 */
+        .footer-note {
+            text-align: center;
+            color: #795a4b;
+            font-size: 0.9rem;
+            padding: 1.8rem 0 0.8rem;
+            opacity: 0.85;
+        }
+
+        .footer-note a {
+            color: #6e4738;
+            text-decoration: none;
+            border-bottom: 1px solid #c59a88;
+        }
+
+        /* 响应式 */
+        @media (max-width: 760px) {
+            body {
+                padding: 1.2rem 0.8rem;
+            }
+
+            .card {
+                padding: 1.8rem 1.2rem;
+                border-radius: 32px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .scenes-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+
+            .top-nav {
+                flex-direction: column;
+                gap: 0.8rem;
+                padding: 1rem 1.2rem;
+            }
+
+            .nav-links {
+                gap: 1.2rem 1.5rem;
+                justify-content: center;
+            }
+
+            .faq-section h2 {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+
+            .intro-text {
+                font-size: 0.95rem;
+            }
+
+            .scene-item {
+                padding: 1.4rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrap">
+        <!-- 顶部导航 -->
+        <nav class="top-nav">
+            <span class="nav-logo">站点·指南</span>
+            <div class="nav-links">
+                <a href="#intro">介绍</a>
+                <a href="#scenes">场景</a>
+                <a href="#faq">说明</a>
+            </div>
+        </nav>
+
+        <!-- 主卡片 hero + 介绍 -->
+        <div class="card" id="intro">
+            <div class="hero">
+                <h1>爱游戏 · 轻量指引</h1>
+                <div class="sub">
+                    一份平实、清晰的站点介绍，帮助您快速了解 <a href="https://official-app-i-game.com.cn">爱游戏</a> 的平台定位与使用方式。
+                </div>
+            </div>
+            <div class="intro-text">
+                <p>「爱游戏」是一个以游戏内容聚合与信息展示为主的站点，致力于为用户提供简洁、流畅的浏览体验。您可以通过 <a href="https://official-app-i-game.com.cn">爱游戏</a> 了解不同游戏的玩法介绍、版本动态以及社区交流方向。站点本身注重内容可信度与信息透明度，不刻意渲染夸张宣传，而是以实用与准确为出发点。</p>
+                <p style="margin-top: 1rem;">无论您是初次接触，还是希望寻找某个具体的游戏资讯，都可以在站内获得较为直接的指引。页面设计以轻量、清晰为原则，减少不必要的干扰，让信息本身成为焦点。</p>
+            </div>
+        </div>
+
+        <!-- 三个场景模块 -->
+        <div class="card" id="scenes">
+            <h2 style="font-size:1.4rem; font-weight:550; color:#583b2e; margin-bottom:0.2rem;">常见使用场景</h2>
+            <div class="scenes-grid">
+                <div class="scene-item">
+                    <h3>🎮 游戏检索</h3>
+                    <p>按名称或类型查找感兴趣的游戏内容，查看简介、截图与基础参数。站内分类清晰，便于快速定位。</p>
+                    <span class="scene-tag">分类浏览</span>
+                </div>
+                <div class="scene-item">
+                    <h3>📄 动态更新</h3>
+                    <p>关注热门游戏的版本变化、活动预告与调整说明。信息源经过筛选，减少冗余与不实消息。</p>
+                    <span class="scene-tag">版本记录</span>
+                </div>
+                <div class="scene-item">
+                    <h3>🔍 社区参考</h3>
+                    <p>查看其他玩家对游戏内容的评价与讨论摘要，辅助判断是否适合自己。内容保持中立克制的基调。</p>
+                    <span class="scene-tag">讨论摘要</span>
+                </div>
+            </div>
+            <p style="margin-top: 1.8rem; font-size:0.95rem; color:#5b4237;">以上场景均基于 <a href="https://official-app-i-game.com.cn">爱游戏</a> 现有内容结构，您可以根据自身需求灵活使用站内导航或搜索功能。</p>
+        </div>
+
+        <!-- 常见说明 (FAQ 摘要) -->
+        <div class="card faq-section" id="faq">
+            <h2>常见说明</h2>
+            <details class="faq-item">
+                <summary>爱游戏 的内容来源是什么？</summary>
+                <div class="answer">
+                    站内信息主要来源于开发团队整理、公开资料与用户反馈摘要，力求保持真实与时效性。具体游戏数据请以官方公布为准。
+                </div>
+            </details>
+            <details class="faq-item">
+                <summary>是否需要注册或下载额外应用？</summary>
+                <div class="answer">
+                    大部分浏览功能可直接在站内完成，无需注册。部分互动或详情页可能引导至相关合作页面，届时会有明确提示。
+                </div>
+            </details>
+            <details class="faq-item">
+                <summary>如何获取更准确的信息？</summary>
+                <div class="answer">
+                    您可以直接访问 <a href="https://official-app-i-game.com.cn">爱游戏</a> 并利用站内搜索或分类标签。如有疑问，也可通过页脚的联系渠道（如有）提交反馈。
+                </div>
+            </details>
+            <details class="faq-item">
+                <summary>站点是否保证所有内容无偏差？</summary>
+                <div class="answer">
+                    我们尽力保持客观，但无法做到绝对中立。若您发现信息有误或需要更新，欢迎通过合理渠道指正，我们会及时复核调整。
+                </div>
+            </details>
+        </div>
+
+        <!-- 底部 -->
+        <div class="footer-note">
+            <span>了解 <a href="https://official-app-i-game.com.cn">爱游戏</a>  ·  以温和视角传递游戏信息</span>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,2 +1,41 @@
-# official-app-i-game-com-cn
-爱游戏 - https://official-app-i-game.com.cn
+# 爱游戏官方网站
+
+欢迎访问 **爱游戏** 官方网站，域名地址为：  
+[https://official-app-i-game.com.cn](https://official-app-i-game.com.cn)
+
+爱游戏致力于为用户提供便捷、安全的游戏资源与资讯服务。本站是爱游戏在 GitHub 上的官方项目说明页，帮助用户了解平台功能、访问方式及核心特点。
+
+## 简介
+
+爱游戏是一个专注于游戏内容聚合与分发的平台，通过 [https://official-app-i-game.com.cn](https://official-app-i-game.com.cn) 提供服务。用户可通过该网站获取最新游戏资讯、热门游戏推荐以及相关应用下载指引。爱游戏始终遵循合规运营原则，确保内容真实可靠。
+
+## 核心特点
+
+- **游戏资讯聚合**：爱游戏汇集多品类游戏动态，帮助玩家快速了解行业热点。
+- **安全访问入口**：官方唯一指定域名 [https://official-app-i-game.com.cn](https://official-app-i-game.com.cn)，避免用户误入仿冒站点。
+- **简洁用户体验**：爱游戏界面设计清晰，导航直观，方便用户查找所需内容。
+- **持续更新维护**：爱游戏团队定期优化网站功能与内容，保持服务稳定性。
+
+## 访问方式
+
+您可直接在浏览器中输入以下地址访问爱游戏官网：
+
+```
+https://official-app-i-game.com.cn
+```
+
+推荐使用最新版 Chrome、Edge 或 Safari 浏览器访问，以获得最佳浏览体验。
+
+## 注意事项
+
+- 爱游戏仅通过 [https://official-app-i-game.com.cn](https://official-app-i-game.com.cn) 提供官方服务，请勿轻信其他非官方渠道。
+- 本站内容仅供个人学习与参考，不鼓励任何形式的违规使用。
+- 如遇访问问题，请检查网络设置或联系爱游戏官方支持渠道。
+
+## 贡献与反馈
+
+本项目为爱游戏官方网站的 GitHub 信息页面。如果您对爱游戏有任何建议或发现文档错误，欢迎提交 Issue 或 Pull Request。我们重视每一位用户的反馈，并将持续改进。
+
+---
+
+感谢您关注爱游戏，祝您使用愉快！
