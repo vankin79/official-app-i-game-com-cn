@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>大发快三 · 简明指南</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #faf9f8;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #1e1e1e;
+      line-height: 1.6;
+      padding: 2rem 1.5rem;
+    }
+
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* 导航 */
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid #e2e0dd;
+      margin-bottom: 3rem;
+    }
+
+    .site-nav .logo {
+      font-weight: 500;
+      font-size: 1.25rem;
+      letter-spacing: 0.02em;
+      color: #2b2b2b;
+      text-decoration: none;
+    }
+
+    .site-nav .logo span {
+      color: #aa7e5a;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #4a4a4a;
+      font-size: 0.95rem;
+      font-weight: 400;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #aa7e5a;
+    }
+
+    /* hero */
+    .hero {
+      margin-bottom: 3.2rem;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      margin-bottom: 1rem;
+      line-height: 1.25;
+      color: #1a1a1a;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: #3d3d3d;
+      max-width: 620px;
+    }
+
+    .hero p a {
+      color: #aa7e5a;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 450;
+    }
+
+    .hero p a:hover {
+      color: #8c6546;
+    }
+
+    /* 卡片式介绍 */
+    .intro-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 1.8rem 2rem;
+      margin-bottom: 2.8rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03), 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    .intro-card h2 {
+      font-size: 1.3rem;
+      font-weight: 500;
+      margin-bottom: 0.85rem;
+      color: #222;
+      border-left: 4px solid #cbaa8a;
+      padding-left: 0.85rem;
+    }
+
+    .intro-card p {
+      font-size: 0.97rem;
+      color: #3b3b3b;
+      margin-bottom: 1rem;
+    }
+
+    .intro-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 三个场景模块 */
+    .scenes {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .scene-item {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 1.6rem 1.4rem;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+      border: 1px solid #ecebe8;
+      transition: box-shadow 0.2s;
+    }
+
+    .scene-item:hover {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+
+    .scene-item .emoji-badge {
+      display: inline-block;
+      font-size: 1.7rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .scene-item h3 {
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      color: #292929;
+    }
+
+    .scene-item p {
+      font-size: 0.92rem;
+      color: #4d4d4d;
+      line-height: 1.5;
+    }
+
+    /* 常见说明 / FAQ 摘要 */
+    .faq-section {
+      margin-bottom: 2.8rem;
+    }
+
+    .faq-section h2 {
+      font-size: 1.3rem;
+      font-weight: 500;
+      margin-bottom: 1.2rem;
+      color: #222;
+      border-left: 4px solid #cbaa8a;
+      padding-left: 0.85rem;
+    }
+
+    .faq-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .faq-item {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 1rem 1.4rem;
+      border: 1px solid #efedea;
+    }
+
+    .faq-item strong {
+      display: block;
+      font-weight: 500;
+      font-size: 0.98rem;
+      margin-bottom: 0.25rem;
+      color: #2b2b2b;
+    }
+
+    .faq-item span {
+      font-size: 0.92rem;
+      color: #4f4f4f;
+      line-height: 1.5;
+    }
+
+    .faq-item span a {
+      color: #aa7e5a;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* 提示条 */
+    .note-box {
+      background: #f4f1ee;
+      border-radius: 12px;
+      padding: 1.2rem 1.6rem;
+      margin-bottom: 3rem;
+      font-size: 0.92rem;
+      color: #3a3a3a;
+      border-left: 4px solid #b69478;
+    }
+
+    .note-box strong {
+      font-weight: 500;
+      color: #1e1e1e;
+    }
+
+    /* footer */
+    .footer-note {
+      border-top: 1px solid #e2e0dd;
+      padding-top: 1.5rem;
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      color: #727272;
+      text-align: left;
+    }
+
+    /* 响应式 */
+    @media (max-width: 640px) {
+      body {
+        padding: 1.5rem 1rem;
+      }
+
+      .site-nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.6rem;
+      }
+
+      .nav-links {
+        gap: 1.2rem;
+        flex-wrap: wrap;
+      }
+
+      .hero h1 {
+        font-size: 1.7rem;
+      }
+
+      .scenes {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .intro-card {
+        padding: 1.4rem 1.2rem;
+      }
+
+      .faq-item {
+        padding: 0.9rem 1.2rem;
+      }
+    }
+
+    @media (min-width: 641px) and (max-width: 860px) {
+      .scenes {
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- 顶部导航 -->
+    <nav class="site-nav">
+      <a href="https://cn-dafakuaisan.com" class="logo">大发快三</a>
+      <ul class="nav-links">
+        <li><a href="#intro">介绍</a></li>
+        <li><a href="#scenes">场景</a></li>
+        <li><a href="#faq">说明</a></li>
+      </ul>
+    </nav>
+
+    <!-- hero 核心介绍 + 链接 -->
+    <div class="hero">
+      <h1>关于大发快三<br>一份安静的入门笔记</h1>
+      <p>
+        对许多人来说，<a href="https://cn-dafakuaisan.com">大发快三</a>只是一个偶尔听说的名字。
+        它不张扬，也不绕弯子。如果你愿意花几分钟了解它的基本逻辑和访问方式，
+        下面的内容或许能帮你省去一些自己摸索的时间。
+      </p>
+    </div>
+
+    <!-- 简明介绍卡片 -->
+    <div class="intro-card" id="intro">
+      <h2>它是什么，以及不是什么</h2>
+      <p>
+        简单来说，这是一个围绕数字与节奏展开的线上活动空间。它的界面以清晰和直接为主，
+        没有过多复杂的层级。你可以把它理解成一个经过设计的、可供浏览和参与的页面集合。
+      </p>
+      <p>
+        但它不是某种“万能工具”，也不依赖夸大其词的描述。所有体验都基于你实际看到和操作的内容。
+        保持平常心，会比带着预设更接近真实。
+      </p>
+    </div>
+
+    <!-- 三个场景模块 -->
+    <div class="scenes" id="scenes">
+      <div class="scene-item">
+        <div class="emoji-badge">📘</div>
+        <h3>初次了解</h3>
+        <p>如果你只是好奇，想看看页面长什么样、信息如何组织，从头到尾浏览一遍就足够。不需要注册，也不需要承诺什么。</p>
+      </div>
+      <div class="scene-item">
+        <div class="emoji-badge">🧭</div>
+        <h3>规律观察</h3>
+        <p>有些人喜欢记录和对照数字出现的节奏，把它当作一种思维游戏。页面本身提供了基础的数据展示，你可以自行判断。</p>
+      </div>
+      <div class="scene-item">
+        <div class="emoji-badge">⚖️</div>
+        <h3>偶尔参与</h3>
+        <p>在了解规则之后，把它当作众多线上选择之一。保持适度，清楚自己的界限，和对待其他数字娱乐一样自然。</p>
+      </div>
+    </div>
+
+    <!-- 常见说明 (FAQ 摘要) -->
+    <div class="faq-section" id="faq">
+      <h2>几个常见问题的简要说明</h2>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <strong>从哪里开始最直接？</strong>
+          <span>直接打开 <a href="https://cn-dafakuaisan.com">大发快三</a> 的主页，页面顶部和导航区域会给你大致的方向。不需要额外下载或配置。</span>
+        </div>
+        <div class="faq-item">
+          <strong>页面上的数字代表什么？</strong>
+          <span>它们是特定周期内产生的结果展示。每个数字的出现独立且随机，没有隐藏的规律曲线，也不代表任何“趋势建议”。</span>
+        </div>
+        <div class="faq-item">
+          <strong>是否强制注册或付费？</strong>
+          <span>浏览基础内容无需注册。部分交互功能可能需要账号，但页面会清晰提示，不会暗中引导。建议先看再决定。</span>
+        </div>
+        <div class="faq-item">
+          <strong>我该带着什么心态浏览？</strong>
+          <span>把它当作一个普通的线上信息页面。不迷信、不焦虑。如果感到不确定，随时可以关掉页面，你的判断最重要。</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 提示 / 访问提醒 -->
+    <div class="note-box">
+      <strong>一点提醒：</strong> 网络上的信息更新很快，建议以 <a href="https://cn-dafakuaisan.com">大发快三</a> 页面上的实际内容为准。
+      别人的经验可以作为参考，但最终判断请基于你自己的观察。保持清醒，比任何技巧都重要。
+    </div>
+
+    <!-- footer -->
+    <div class="footer-note">
+      <p>本页仅作介绍与指南用途。内容力求克制、真实，不构成任何形式的建议。</p>
+    </div>
+  </div>
+</body>
+</html>
